@@ -1,4 +1,5 @@
 # E2I PREVODILAC - Optimizovan, keširan i 100% kompatibilan sa Anvil/Skulpt okruženjem
+#https://gorgeous-small-dog.anvil.app
 import re
 
 try:
@@ -85,7 +86,7 @@ STEMS = {
     'zaveštan': 'zavještan', 'bezuspe': 'bezuspje', 'crvenet': 'crvenjet',
     'crvenel': 'crvenjel', 'delegat': 'delegat', 'delikat': 'delikat',
     'doprine': 'doprinije', 'doteran': 'dotjeran', 'doživel': 'doživjel',
-    'doživet': 'doživjet', 'izbegav': 'izbjegav', 'leticij': 'leticij',
+    'doživet': 'doživjet', 'izbegav': 'izbjegav',  'leticij': 'leticij',
     'malolet': 'maloljet', 'nadžive': 'nadživje', 'naleplj': 'naljeplj',
     'napredn': 'napredn', 'napredo': 'napredo', 'napretk': 'napretk',
     'nasledn': 'nasljedn', 'neizmer': 'neizmjer', 'neizbež': 'neizbjež',
@@ -112,7 +113,7 @@ STEMS = {
     'dedukt': 'dedukt', 'delimi': 'djelimi', 'delima': 'djelima',
     'detalj': 'detalj', 'detinj': 'djetinj', 'dodeli': 'dodijeli',
     'dodelj': 'dodjelj', 'dospel': 'dospjel', 'eksten': 'eksten',
-    'gnezdo': 'gnijezdo', 'grejat': 'grijat', 'izgore': 'izgorje',
+    'gnezdo': 'gnijezdo', 'grejat': 'grijat', 'izgore': 'izgorje','izelic' : 'iźelic',
     'izmena': 'izmjena', 'izvesn': 'izvjesn', 'kolevk': 'kolijevk',
     'lepljiv': 'ljepljiv', 'letarg': 'letarg', 'letimi': 'letimi',
     'medved': 'medvjed', 'menjač': 'mjenjač', 'mleven': 'mljeven',
@@ -159,7 +160,7 @@ STEMS = {
     'devet': 'devet', 'devoj': 'djevoj', 'dečač': 'dječač',
     'dodel': 'dodjel', 'donel': 'donijel', 'dones': 'dones',
     'goret': 'gorjet', 'gorel': 'gorjel', 'greja': 'grija',
-    'greši': 'griješi', 'grešn': 'griješn', 'hlepč': 'hljepč',
+    'greši': 'griješi', 'grešn': 'griješn', 'hlepč': 'hljepč','izest' : 'iźest',
     'inves': 'inves', 'isten': 'isten', 'izmer': 'izmjer',
     'izned': 'izned', 'iznet': 'iznijet', 'izves': 'izvjes',
     'izveš': 'izvješ', 'kamer': 'kamer', 'karak': 'karak',
@@ -232,7 +233,7 @@ STEMS = {
     'deča': 'dječa', 'dečj': 'dječij', 'done': 'donije',
     'dozv': 'dozv', 'dvem': 'dvjem', 'gnev': 'gnjev',
     'greh': 'grijeh', 'hleb': 'hljeb', 'htel': 'htjel',
-    'isec': 'isijec', 'izbe': 'izbje', 'koen': 'korijen',
+    'isec': 'isijec', 'izbe': 'izbje', 'izel' : 'iźel','koren': 'korijen',
     'leka': 'lijeka', 'leku': 'lijeku', 'lenj': 'lijen',
     'letv': 'letv', 'leva': 'lijeva', 'leve': 'lijeve',
     'levi': 'lijevi', 'levo': 'lijevo', 'levu': 'lijevu',
@@ -267,7 +268,7 @@ STEMS = {
 STEM_FRAZE = {
     'Savet za ljudska prava UN': 'Savjet za ljudska prava UN',
     'Savet bezbednosti UN ': 'Savjet bezbjednosti UN',
-    'Savet Evropske unije': 'Savjet Evropske unije',
+    'Savet Evropsk unij': 'Savjet Evropske unije',
     'Bel kraljic': 'Bijel kraljic',
     'Savet Evrop': 'Savjet Evrop',
     'Deda Mraz': 'Djed Mraz',
@@ -275,6 +276,22 @@ STEM_FRAZE = {
     'Mlečn put': 'Mlječn put',
     'Već Evrop': 'Vijeć Evrop',
     'Bel kuć': 'Bijel kuć',
+    'Savet Evrop': 'Savjet Evrop',
+'Savet za nacionaln bezbednost': 'Savjet za nacionaln bezbjednost',
+'Savet za odbranu i bezbednost': 'Savjet za odbranu i bezbjednost',
+'Savet za regionaln saradnj': 'Savjet za regionaln saradnj',
+'Savet za stran investitor': 'Savjet za stran investitor',
+'Svetsk zdravstven organizacij': 'Svjetsk zdravstven organizacij',
+'Svetsk trgovinsk organizacij': 'Svjetsk trgovinsk organizacij',
+'Svetsk bank': 'Svjetsk bank'
+
+
+
+
+
+
+
+
 }
 
 KONTEKST_MAPE = [
@@ -375,10 +392,9 @@ KONTEKST_MAPE = [
 # --- REGEX MAPE ZA ANVIL/SKULPT KOMPATIBILNOST ---
 SKINI_DZ_MAPA = {
     'č': 'c', 'ć': 'c', 'š': 's', 'ž': 'z', 'đ': 'd',
-    'Č': 'C', 'Ć': 'C', 'Š': 'S', 'Ž': 'Z', 'Đ': 'D',
-    'Ś': 'S', 'ś': 's'
+    'Č': 'C', 'Ć': 'C', 'Š': 'S', 'Ž': 'Z', 'Đ': 'D'
 }
-SKINI_DZ_REGEX = re.compile(r'[čćšžđČĆŠŽĐŚś]')
+SKINI_DZ_REGEX = re.compile(r'[čćšžđČĆŠŽĐ]')
 
 CIR_U_LAT_MAPA = {
     'Љ': 'Lj', 'Њ': 'Nj', 'Џ': 'Dž', 'љ': 'lj', 'њ': 'nj', 'џ': 'dž',
@@ -404,7 +420,7 @@ LAT_U_CIR_MAPA = {
 LAT_U_CIR_REGEX = re.compile('|'.join(re.escape(k) for k in LAT_U_CIR_MAPA))
 
 CIR_DETEKCIJA = re.compile(r'[\u0400-\u04FF]')
-DZ_DETEKCIJA = re.compile(r'[čćžšđČĆŽŠĐ]')
+DZ_DETEKCIJA = re.compile(r'[čćžšđČĆŽŠĐŚś]')
 
 def skini_kvacice(tekst):
     return SKINI_DZ_REGEX.sub(lambda m: SKINI_DZ_MAPA[m.group(0)], tekst)
@@ -423,8 +439,9 @@ BRZI_KONTEKST = {
 
 STEMS_SORTED = sorted(STEMS.keys(), key=len, reverse=True)
 STEMS_REGEX = re.compile('(' + '|'.join(re.escape(k) for k in STEMS_SORTED) + ')')
-RIJECI_REGEX = re.compile(r'([a-zA-ZčćžšđČĆŽŠĐ\u0400-\u04FF]+)')
-WORD_ONLY_REGEX = re.compile(r'^[a-zA-ZčćžšđČĆŽŠĐ]+$')
+RIJECI_REGEX = re.compile(r'([a-zA-ZčćžšđČĆŽŠĐŚś\u0400-\u04FF]+)')
+WORD_ONLY_REGEX = re.compile(r'^[a-zA-ZčćžšđČĆŽŠĐŚś]+$')
+
 
 EO_IZUZECI = {"pepeo", "video", "stereo", "rodeo", "cameo", "kameo", "paleo", "neo", "geodeo", "seo", "sedeo"}
 
@@ -435,10 +452,10 @@ IMENA_IZUZECI_REGEX = re.compile(
     r'sneža|sneže|sneži|snežu|snežo|snežom|sneza|sneze|snezi|snezu|snezo|snezom|snežan|snezan|'
     r'bela|bele|beli|belo|belu|belom|'
     r'slepč|slepc|sedić|sedic|seden|sedlar|unesk|cvetk|penelop|meri|penezi|'
-    r'neven|vedran|vesn|svetlan|predrag|nenad|nebojš|nebojs|dejan|petar|petr|'
-    r'veljk|velimir|veric|veroljub|veselin|zvezdan|sreten|sredoje|desimir|desank|'
-    r'jelena|jelen|jelic|jelisavet|jeremij|jevt|jezdimir)'
+    r'svetlan|'
+    r'veric|veroljub|zvezdan|savet)'
 )
+
 DOZVOLJENI_VELIKO_REGEX = re.compile(r'^(?:nemci|nemcima|nemaca|verova|belil)')
 
 PREKOMPAJLOVANE_FRAZE = []
@@ -482,7 +499,7 @@ def _zamijeni_frazu_match(match, ekavski_words, ijekavski_words):
     
     novi_djelovi = []
     w_brojac = 0
-    for tok in re.split(r'([a-zA-ZčćžšđČĆŽŠĐ]+)', izv):
+    for tok in re.split(r'([a-zA-ZčćžšđČĆŽŠĐŚś]+)', izv):
         if WORD_ONLY_REGEX.match(tok) and w_brojac < len(ekavski_words):
             ek_cisto = skini_kvacice(ekavski_words[w_brojac])
             nastavak = tok[len(ek_cisto):] if len(tok) >= len(ek_cisto) else ""
